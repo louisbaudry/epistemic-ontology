@@ -334,8 +334,8 @@ An implementation conforms to this core if, for every assertion it stores:
    analytic confidence level in one sentence (§5.3). This concerns generated
    text and is not checked by the shapes.
 
-Machine-readable conformance tests (SHACL shapes) are drafted in
-[`shapes/`](../shapes/spec-001.ttl) and not yet approved; they check what a
+Machine-readable conformance tests (SHACL shapes), approved 0.1, are in
+[`shapes/`](../shapes/spec-001.ttl); they check what a
 single record can show and say which rules they leave out.
 
 ## 12. Candidate decisions for the owner
