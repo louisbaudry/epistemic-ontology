@@ -6,6 +6,10 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- GLOSSARY: rows added for nine SPEC-001 terms already in `core/core.ttl`
+  (automated contribution, `content`, `if_wrong`, `original_expression`,
+  quantity, `rationale`, `semantic_type`, `subject`, `withdrawn_reason`), each
+  taken from the spec text. No term minted or changed.
 - SPEC-005 decision 8 (owner, 2026-10-22, as recommended): an optional prose
   `process_note` on the SPEC-001 §10 marker of an automated contribution:
   version, prompt or parameters, settings, training-data information and any
