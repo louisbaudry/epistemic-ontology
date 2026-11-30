@@ -10,7 +10,9 @@ specification is the authority; each shape message cites the rule it checks.
 | [../core/core.ttl](../core/core.ttl) | The RDF names the shapes use, one per record element of SPEC-001 §4, §5.1, §5.3, §7, §10 (approved 0.1, see CHANGELOG) |
 | [tests/](tests/) | Example data: files named `valid-*` must conform, files named `invalid-*` must not |
 
-Run the tests with `python3 shapes/tests/run.py` (needs `pyshacl` and `rdflib`).
+Run the tests with `python3 shapes/tests/run.py` (needs `pyshacl` and `rdflib`). CI runs it on every
+pull request and on pushes to `main` (`.github/workflows/checks.yml`, pyshacl
+0.40.1, rdflib 7.6.0).
 The shapes are self-contained: the concept IRIs are listed in `sh:in`, so no
 vocabulary graph needs loading.
 

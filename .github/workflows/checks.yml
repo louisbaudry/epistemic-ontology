@@ -1,0 +1,26 @@
+# Runs the SHACL shape tests and the JSON-LD context checks (see
+# shapes/README.md and context/README.md). Versions are pinned to the ones the
+# CHANGELOG records the checks as passing under.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  shapes-and-context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyshacl==0.40.1 rdflib==7.6.0
+      - name: Shape tests
+        run: python3 shapes/tests/run.py
+      - name: Context checks
+        run: python3 context/run.py
