@@ -8,6 +8,10 @@ version and the old term is deprecated, not removed.
 
 - SPEC-001 §11 no longer calls the shapes a draft awaiting approval; they
   were approved 0.1 on 2026-10-15 (entry below). Wording only; no term changed.
+- GLOSSARY: rows added for nine SPEC-001 terms already in `core/core.ttl`
+  (automated contribution, `content`, `if_wrong`, `original_expression`,
+  quantity, `rationale`, `semantic_type`, `subject`, `withdrawn_reason`), each
+  taken from the spec text. No term minted or changed.
 - SPEC-005 decision 8 (owner, 2026-10-22, as recommended): an optional prose
   `process_note` on the SPEC-001 §10 marker of an automated contribution:
   version, prompt or parameters, settings, training-data information and any
