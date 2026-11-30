@@ -6,6 +6,8 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-001 §11 no longer calls the shapes a draft awaiting approval; they
+  were approved 0.1 on 2026-10-15 (entry below). Wording only; no term changed.
 - GLOSSARY: rows added for nine SPEC-001 terms already in `core/core.ttl`
   (automated contribution, `content`, `if_wrong`, `original_expression`,
   quantity, `rationale`, `semantic_type`, `subject`, `withdrawn_reason`), each
