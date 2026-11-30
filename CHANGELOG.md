@@ -6,6 +6,8 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-001 §11 no longer calls the shapes a draft awaiting approval; they
+  were approved 0.1 on 2026-10-15 (entry below). Wording only; no term changed.
 - SPEC-005 decision 8 (owner, 2026-10-22, as recommended): an optional prose
   `process_note` on the SPEC-001 §10 marker of an automated contribution:
   version, prompt or parameters, settings, training-data information and any
