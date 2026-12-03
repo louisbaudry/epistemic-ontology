@@ -37,7 +37,9 @@ Reference the context and write the record elements by their SPEC-001 names:
   to a relative IRI, and the shapes in [../shapes/](../shapes/) then fail it
   (`sh:in`).
 
-Run the checks with `python3 context/run.py` (needs `rdflib` and `pyshacl`).
+Run the checks with `python3 context/run.py` (needs `rdflib` and `pyshacl`). CI runs it on every
+pull request and on pushes to `main` (`.github/workflows/checks.yml`, pyshacl
+0.40.1, rdflib 7.6.0).
 
 ## Provenance
 
