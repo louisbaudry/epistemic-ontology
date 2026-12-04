@@ -15,10 +15,19 @@ owner's direction. Approved by the owner on 2026-10-04; the text is otherwise un
   class and property definitions used in §9; the PROV-O ontology file (domain,
   range and subproperty of each property used); the Web Annotation vocabulary
   file (each class and property used). Fetched from cidoc-crm.org and w3.org.
-- **Not verified:** the CIDOC CRM time-span mapping, the SKOS mapping, the
-  wording of the ICD 203 bands (the seven terms were later checked against
-  ICD 203's table; see CHANGELOG), and EDTF and BCP 47
-  themselves. §9 marks each.
+- **Verified against the standards' own texts (2026-12-04):** CIDOC CRM 7.1.3
+  (`E2 Temporal Entity`, `E3 Condition State`, `E52 Time-Span`, `P4 has
+  time-span`, `P81 ongoing throughout`, `P82 at some time within`, from the HTML edition on
+  cidoc-crm.org); the CRMinf 1.2.1 definitions of `I2`, `I5`, `I6` and `J1`
+  (the class and property listing on cidoc-crm.org); the PROV-O ontology file
+  (`wasInfluencedBy`, `wasDerivedFrom`, `qualifiedDerivation`, `Derivation`);
+  the Library of Congress EDTF specification of 2019-02-04 (levels 0 and 1);
+  RFC 5646 (BCP 47) §2.2.3. The SKOS row relies on the check recorded in
+  `vocab/README.md` (2026-10-14), not repeated here.
+- **Not verified:** the wording of the ICD 203 bands (the seven terms were
+  later checked against ICD 203's table; see CHANGELOG); ISO 8601-1 and
+  ISO 8601-2 themselves (not freely available; only the EDTF specification's
+  account of them was read). §9 marks each row.
 
 ---
 
@@ -271,9 +280,10 @@ of it. Aggregation respects the semantic type: a sum of `at-least` values is an
 
 ## 9. Mappings to standards
 
-Verified means checked on 2026-10-03 against the standard's own published
-definitions (CRMinf 1.2.1, the PROV-O ontology file, the Web Annotation
-vocabulary file). They are conceptual mappings, not a schema.
+Verified means checked against the standard's own published definitions:
+on 2026-10-03 (CRMinf 1.2.1, the PROV-O ontology file, the Web Annotation
+vocabulary file) or on 2026-12-04 (the assumption, `valid_time`, partial-date and language rows; see Provenance). They
+are conceptual mappings, not a schema.
 
 | This spec | Standard | Mapping | Status |
 |---|---|---|---|
@@ -285,9 +295,12 @@ vocabulary file). They are conceptual mappings, not a schema.
 | Excerpt to source | PROV-O | `prov:wasQuotedFrom` (a subproperty of `prov:wasDerivedFrom`); PROV-O says the more specific subproperty should be used where it applies. | Verified |
 | Excerpt locator | Web Annotation | An annotation whose target (`oa:hasTarget`) is a `oa:SpecificResource` with `oa:hasSource` the preserved copy and `oa:hasSelector` a `oa:TextQuoteSelector` (`oa:exact`, `oa:prefix`, `oa:suffix`) and, where stable, a `oa:TextPositionSelector` (`oa:start`, `oa:end`, 0-based). | Verified |
 | Verbatim excerpt text | Web Annotation | `oa:exact` is defined as the selected text "after normalization", so it is not guaranteed verbatim. The excerpt therefore keeps the verbatim passage in its own field and uses the selector only to locate it. Position selectors hold only against the exact preserved copy they were made on, which is why the core anchors to captures (SPEC-003). | Verified: caveat |
-| Assumption, dependency (§5.4) | CRMinf, PROV-O | Not mapped. The CRMinf 1.2.1 and PROV-O terms were not read for this addition. | Not verified |
-| Vocabularies (kinds, stances, bands, absence) | SKOS | Each as a concept scheme, identifiers as concept notations. | Not verified |
-| `valid_time` | CIDOC CRM | A time-span on the event or state the proposition is about. | Not verified |
+| Assumption, dependency (§5.4) | CRMinf | An `assumption` is an `I2 Belief`; the dependent assertion's `I5 Inference Making` uses it as premise (`J1 used as premise`, domain `I5`, range `I2`). CRMinf has no class or belief value that marks a belief as a supposition rather than a conclusion (`I6 Belief Value` requires only "TRUE", "FALSE" and "UNKNOWN"), and nothing for `if_wrong`. Both are extensions. | Verified: gap |
+| Assumption, dependency (§5.4) | PROV-O | The dependent assertion `prov:wasDerivedFrom` the assumption (domain and range `Entity`), qualified with `prov:qualifiedDerivation` to a `prov:Derivation` that can carry `if_wrong` and `withdrawn_reason`. PROV-O says `prov:wasInfluencedBy` should not be used without one of its subproperties, so the broader relation is not used. Reading a dependency as a derivation ("the construction of a new entity based on a pre-existing entity") is a judgement, not a PROV-O statement. | Verified: caveat |
+| Vocabularies (kinds, stances, bands, absence) | SKOS | Each as a concept scheme, identifiers as concept notations (`skos:notation`). | Verified: SKOS terms checked 2026-10-14 (`vocab/README.md`) |
+| `valid_time` | CIDOC CRM 7.1.3 | The event or state the proposition is about is an `E2 Temporal Entity` that `P4 has time-span` an `E52 Time-Span` (many to one); a partial date bounds that time-span, for example through `P81 ongoing throughout` (minimum extent) and `P82 at some time within` (maximum extent), both from `E52` to `E61 Time Primitive`. Caveat: `E3 Condition State` covers only the physical condition of material things, so a non-physical state (holding a role, owning a share) has no specific CRM class; `E2` is abstract and typically has no direct instances. | Verified: caveat |
+| Partial dates (§8) | EDTF, ISO 8601 | `2026`, `2026-09` and `2026-09-29` are EDTF level 0 (reduced precision for year and for month), which the EDTF specification says are features of ISO 8601-1. The uncertainty and approximation qualifiers `?`, `~` and `%` are EDTF level 1, features of ISO 8601-2. | Verified: EDTF specification (2019-02-04); ISO 8601 not read |
+| Language and script tags (§8) | BCP 47 (RFC 5646) | A tag is language plus optional four-letter script subtag from ISO 15924, which follows the language subtag (§2.2.3); `uk-Latn` is Ukrainian in Latin script, as RFC 5646's own example `sr-Latn` is Serbian in Latin script. | Verified |
 
 The planned crosswalk spec will extend these and record where each loses
 information.
