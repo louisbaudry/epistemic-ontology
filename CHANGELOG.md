@@ -6,6 +6,15 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-001 §9: the rows marked "Not verified" are checked against the
+  standards' texts (2026-12-04). `valid_time` maps to CIDOC CRM 7.1.3 `P4 has
+  time-span` (caveat: no specific class for a non-physical state). Assumptions
+  and dependencies map to CRMinf `I2 Belief` used as premise (`J1`), with a gap
+  (no supposition marker, nothing for `if_wrong`), and to PROV-O
+  `wasDerivedFrom` with a qualified `Derivation` (caveat: a judgement). Two rows
+  added for partial dates (EDTF levels 0 and 1) and language tags (BCP 47). The
+  SKOS row cites the 2026-10-14 check in `vocab/README.md`. No term changed;
+  ISO 8601 itself not read.
 - CI (`.github/workflows/checks.yml`): the shape tests and the context checks
   run on every pull request and on pushes to `main`, with pyshacl 0.40.1 and
   rdflib 7.6.0 on Python 3.13. No term changed.
