@@ -6,6 +6,17 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-003 §9: two findings from the 2026-10-11 mapping check are corrected
+  after reading the sources (2026-12-05). (1) The PREMIS Event Type vocabulary
+  at id.loc.gov does list `capture` (code `cap`), `fixity check` (`fix`) and
+  `ingestion` (`ing`), with `ingestion start` and `ingestion end`; the earlier
+  entry below says `capture` was not a listed `eventType` example and that the
+  vocabulary could not be read. Only labels and codes were read, not
+  definitions. (2) The LRMoo `F5 Item` scope note is identical in 1.0 and 1.1.1
+  (the earlier summaries differed) and covers an electronic file stored on a
+  physical carrier; whether a web capture is an `F5` stays a modelling
+  judgement, now stated as one. The earlier entry is left as written. No term
+  changed.
 - SPEC-001 §9: the rows marked "Not verified" are checked against the
   standards' texts (2026-12-04). `valid_time` maps to CIDOC CRM 7.1.3 `P4 has
   time-span` (caveat: no specific class for a non-physical state). Assumptions
