@@ -6,6 +6,15 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-004 §4 and provenance: FtM rows re-checked on 2026-12-08 against
+  schema version `4.11.3` (`main`) as well as `v3.8.4`, and the five FtM
+  schemata not read before (`Family`, `Associate`, `Address`, `Value`,
+  `Asset`) are now read. One statement was wrong for `4.11.3`: `Interval`
+  defines `proof`, so the role-event row no longer says the event has no
+  `proof` link. schema.org `ratingValue` (expects `Number` or `Text`) and the
+  latest release (30.1) are confirmed; partial dates in `Date` stay not
+  verified. No mapping term or strength changed. Part of the #45 re-check; the
+  SPEC-002 rows are still to do.
 - SPEC-003 §9: two findings from the 2026-10-11 mapping check are corrected
   after reading the sources (2026-12-05). (1) The PREMIS Event Type vocabulary
   at id.loc.gov does list `capture` (code `cap`), `fixity check` (`fix`) and

@@ -44,8 +44,23 @@ them.
   - schema.org pages for `Date`, `Statement`, `Quotation` and
     `translationOfWork`, and the releases page (latest release "30.1",
     2026-09-16).
-- **Not verified:** FtM `Family`, `Associate`, `Address`, `Value` and `Asset`
-  (the last only through `Company`); FtM property types other than `date`;
+- **Read on 2026-12-08** (a re-check of the FtM rows; no mapping term changed):
+  - FtM schema files at tag `v3.8.4` and on `main` (package version `4.11.3`),
+    compared file by file for `Thing`, `Interval`, `Event`, `LegalEntity`,
+    `Person`, `Organization`, `PublicBody`, `Company`, `Document`, `Page`,
+    `Pages`, `Interest`, `Ownership`, `Membership`, `Directorship`,
+    `Employment`, `Note` and `Mention`; and read for the first time `Family`,
+    `Associate`, `Address`, `Value` and `Asset`. The rows of §4 were checked
+    against `4.11.3`. One statement changed (the `proof` link of
+    interval-based events, §4.1); the identifier properties
+    (`registrationNumber`, `jurisdiction`, `idNumber`, `taxNumber`,
+    `licenseNumber`, `vatCode`, `leiCode`) are now defined on `LegalEntity`
+    only and `wikidataId` on `Thing`, as the rows say. The statement-table
+    columns and the `date` property type were not re-read.
+  - schema.org pages `Date`, `ratingValue`, `Rating` and the releases page
+    (latest release 30.1, 2026-09-16). `ratingValue` expects `Number` or
+    `Text`. `Date` still reads only "a date value in ISO 8601 date format".
+- **Not verified:** FtM property types other than `date`;
   BODS Person and Entity record details in full, the modelling and system
   requirements, and the JSON Schema file itself (not retrieved: the paths
   tried in the source repository returned 404); how any consumer (Aleph,
@@ -176,7 +191,7 @@ separate statement-based form adds metadata per property value.
 | FtM `weakAlias` (import) | name of type `other` | partial | FtM marks it as not used for matching; the core has no such flag, so the reduced reliability is lost. |
 | Name language (BCP 47) | statement `lang` | partial | The statement table's `lang` is a 3-letter code. Script and region subtags (`uk-Latn`) cannot be carried. |
 | Identifier assignment | Typed properties: `registrationNumber`, `idNumber`, `taxNumber`, `licenseNumber`, `vatCode`, `leiCode`, `wikidataId`, and others on `LegalEntity` and `Thing` | partial | The scheme is the property name. The issuing authority is a separate entity-level property (`jurisdiction`), so an entity with several numbers cannot say which authority issued which. Identifier assignments with no matching property have no FtM home. |
-| Role event | `Membership` (`member` (`LegalEntity`), `organization` (`Organization`); `role` and `status` from `Interest`, which extends `Interval`), or `Directorship` (`director` (`LegalEntity`), `organization`, `secretary`) or `Employment` (`employee` (`Person`), `employer` (`Organization`)) | partial | The qualifier (`acting`, `interim`, `de-facto`, `disputed`) can only travel inside the free `role` or `status` text. The event has no `proof` link: `proof` is defined on `Thing`, and `Interval` does not extend `Thing` in the files read. It has `sourceUrl`, `publisher` and `retrievedAt`. |
+| Role event | `Membership` (`member` (`LegalEntity`), `organization` (`Organization`); `role` and `status` from `Interest`, which extends `Interval`), or `Directorship` (`director` (`LegalEntity`), `organization`, `secretary`) or `Employment` (`employee` (`Person`), `employer` (`Organization`)) | partial | The qualifier (`acting`, `interim`, `de-facto`, `disputed`) can only travel inside the free `role` or `status` text. `Interval` defines `proof` (range `Document`, reverse `provenIntervals`; checked on `4.11.3`, absent at `v3.8.4`), so the evidence link has the same limits as for entities (no stance, passage or locator). It also has `sourceUrl`, `publisher` and `retrievedAt`. |
 | Ownership or control relation | `Ownership` (`owner`, `asset`, `percentage` and others) | out of scope | SPEC-002 §10.3 leaves these to a later spec. |
 | Event (SPEC-002 §3, profile-added kind) | `Event` (`Interval`, with `involved`, `organizer`) | partial | Only mapped for profiles that add the kind. |
 | Partial dates | `date` property type | exact | FtM carries date prefixes (`2021`, `2021-08`) and uses them as precision. Approximate dates and ranges are stated as not yet supported. EDTF is not carried. |
@@ -286,7 +301,7 @@ but it has no assertion model. Its `Claim` class is the nearest term.
 | `claim` | `Claim` (a `CreativeWork`; `text`, `appearance`, `firstAppearance`, `claimInterpreter`) | partial | `Claim` is "a specific, factually-oriented claim that could be the `itemReviewed` in a `ClaimReview`". It names where the claim appears, not who holds it, as a first-class property. |
 | `asserter` of a claim | `author` or `creator` of the work where it appears, `claimInterpreter` | partial | Authorship of the work is not holding of the claim. An export MUST NOT set `author` unless the asserter is the author of the work. |
 | Other kinds | `Statement` (a `CreativeWork`: "a statement about something, for example a fun or interesting fact"), or none | none | `Statement` invites the reading "this is a fact". An export MUST NOT use it for a `claim` or `hypothesis` (§3.2.1). Not used for other kinds. |
-| `assessment` of a claim | `ClaimReview` (a `Review`; `claimReviewed`, `itemReviewed`, `reviewRating`) | partial | A review of a claim. A `Rating` takes `ratingValue` as a number or text, and `reviewAspect` names a facet. The core's two dimensions can each be a `Rating` with a text value (the band identifier) and a distinguishing `reviewAspect`. This is valid in the vocabulary. How consumers treat a non-numeric `ratingValue` was not checked. |
+| `assessment` of a claim | `ClaimReview` (a `Review`; `claimReviewed`, `itemReviewed`, `reviewRating`) | partial | A review of a claim. A `Rating` takes `ratingValue` as a number or text, and `reviewAspect` names a facet. The core's two dimensions can each be a `Rating` with a text value (the band identifier) and a distinguishing `reviewAspect`. This is valid in the vocabulary (`ratingValue` expects `Number` or `Text`, checked 2026-12-08). How consumers treat a non-numeric `ratingValue` was not checked. |
 | Evidence link | `citation`, `isBasedOn`, `appearance` | partial | None carries a stance or a passage. |
 | Excerpt (a quotation) | `Quotation` (use `isBasedOn` to link to the origin) | partial | `Quotation` is in schema.org's "new" area (version 30.1, checked 2026-10-12; §6.2). It has no selector. The verbatim passage can go in `text`; the locator cannot be expressed. |
 | Source: work and expression | `CreativeWork`, `exampleOfWork`, `workExample`, `inLanguage` (BCP 47) | partial | The four layers of SPEC-003 §3 are not separate classes. |
