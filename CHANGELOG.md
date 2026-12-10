@@ -6,6 +6,14 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-002 §11 and provenance: the remaining mapping rows are verified
+  against the standards' own texts (2026-12-09). CIDOC CRM 7.1.3 has no class
+  for a name assignment (`E15` covers identifiers only); a name assignment is
+  an `E13 Attribute Assignment` or a bare `P1` link, so the Name row moves from
+  "Partly verified" to "Verified: gap". schema.org (30.1), FollowTheMoney
+  (`4.11.3`) and Wikidata rows are split and verified; the single "Not
+  verified" row is gone. No term or meaning changed. This completes the #45
+  re-check of SPEC-001 to SPEC-004.
 - SPEC-004 §4 and provenance: FtM rows re-checked on 2026-12-08 against
   schema version `4.11.3` (`main`) as well as `v3.8.4`, and the five FtM
   schemata not read before (`Family`, `Associate`, `Address`, `Value`,

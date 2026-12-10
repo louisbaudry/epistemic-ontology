@@ -24,9 +24,18 @@ owner's direction. Approved by the owner on 2026-10-04; the text is otherwise un
   Identifier`, `E41 Appellation`) and the W3C Organization ontology
   (`org:Membership`, `org:member`, `org:organization`, `org:role`,
   `org:memberDuring`).
-- **Not verified:** FollowTheMoney, schema.org and Wikidata mappings; how
-  CIDOC CRM models a name assignment (as opposed to an identifier
-  assignment). §10 marks each.
+- **Verified on 2026-12-09:** CIDOC CRM 7.1.3 RDFS file (`E41`, `E42`, `E15`,
+  `E13`, `P1`, `P48`, `P37`, `P140`, `P141`); FollowTheMoney schema files on
+  `main` (package version `4.11.3`: `Thing`, `LegalEntity`, `Person`,
+  `Organization`, `Company`); schema.org (version 30.1, 2026-09-16) pages
+  `Person`, `Organization`, `identifier`, `alternateName`, `sameAs`; Wikidata
+  entity data for `Q5`, `Q215627`, `Q43229`, `P31`, `P279`, `P1278`, `P1448`,
+  `P1449`, `P1813`, `P1559`, `P2561`.
+- **Not verified:** how any consumer (Aleph, OpenSanctions, a search engine,
+  Wikidata's own editing community) treats data in these shapes; Wikidata's
+  modelling guidance and constraint reports; the full property lists of
+  schema.org `Person` and `Organization` (only the terms named in §11 were
+  looked up).
 
 ---
 
@@ -224,16 +233,18 @@ The core ships no default policy (decided; see the end of this spec).
 
 ## 11. Mappings to standards
 
-Verified means checked on 2026-10-03 against the standard's own published file.
+Verified means checked against the standard's own published text or file (2026-10-03, or 2026-12-09 where the provenance block says so). "Verified: caveat" means the mapping holds with a stated limit; "Verified: gap" means the standard has no term for it.
 
 | This spec | Standard | Mapping | Status |
 |---|---|---|---|
 | `person`, `organisation` | CIDOC CRM 7.1.3 | `E21 Person` and `E74 Group`, both subclasses of `E39 Actor`. CIDOC's own note on `E21` says that where doubt exists whether several persons are identical, several instances may be created and related: this is §7's "stay separate". | Verified |
 | Role event, joining | CIDOC CRM 7.1.3 | `E85 Joining` (an `E39 Actor` becoming a member of an `E74 Group`, `P143 joined`, `P144 joined with`) and `E86 Leaving`. CIDOC says it implies no initiative by either party. | Verified |
 | Identifier assignment | CIDOC CRM 7.1.3 | `E15 Identifier Assignment`, `P37 assigned` an `E42 Identifier`. | Verified |
-| Name | CIDOC CRM 7.1.3 | An `E41 Appellation` exists. How a name assignment is modelled, as opposed to an identifier assignment, was not checked. | Partly verified |
+| Name | CIDOC CRM 7.1.3 | `E41 Appellation` is the sign used to refer to and identify an instance by convention, with a context and a history (`E42 Identifier` is its subclass). `P1 is identified by` links any `E1 CRM Entity` to an `E41`. CIDOC 7.1.3 has no class for a name assignment: `E15 Identifier Assignment` is a subclass of `E13 Attribute Assignment` and covers identifiers only, so a name assignment is an `E13` (`P140` assigned attribute to the referent, `P141` assigned the `E41`) or the bare `P1` link. Which of the two an export uses is a judgement, not something CIDOC prescribes. | Verified: gap (no dedicated class) |
 | Role event, membership | W3C Organization ontology | `org:Membership`, an n-ary relation between an agent (`org:member`), an organisation (`org:organization`) and a role (`org:role`), with an optional interval (`org:memberDuring`). The ontology has no qualifier for acting, interim, de facto or disputed; `qualifier` is an extension. | Verified |
-| Person, organisation | schema.org, FollowTheMoney, Wikidata | `Person` and `Organization` types and external identifiers, as an export. | Not verified |
+| Person, organisation | schema.org 30.1 | `Person` ("alive, dead, undead, or fictional") and `Organization` ("a school, NGO, corporation, club, etc."), both under `Thing`. Names: `alternateName` ("an alias"), `givenName`, `familyName`, `additionalName`; identifiers: `identifier` (`PropertyValue`, `Text` or `URL`) and `sameAs` (a URL). A name or identifier has no type, basis or period in these properties. | Verified: caveat |
+| Person, organisation | FollowTheMoney 4.11.3 | `Person` and `LegalEntity` (and `Organization`, `Company` for incorporated entities), with `alias`, `previousName`, `weakAlias`, `abbreviation` and the identifier properties on `LegalEntity` and `Thing` (SPEC-004 §4). Detail and losses are in SPEC-004. | Verified |
+| Person, organisation | Wikidata | `Q5` (human) is for persons: Wikidata's `Q215627` (person) says "for humans, use Q5 [human] with P31 [instance of]". `Q43229` (organization) exists. Names are `monolingualtext` properties (`P1448` official name, `P1449` nickname, `P1813` short name, `P2561` name); an identifier is an `external-id` property (for example `P1278`, Legal Entity Identifier). Qualifiers such as `P1706` carry context. A core person (any referent kind) does not map to `Q5` alone. | Verified: caveat |
 
 ## 12. Conformance
 
