@@ -6,6 +6,8 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- SPEC-001 §9: the closing sentence now points at SPEC-004 instead of calling
+  the crosswalk spec "planned". Wording only; no term or meaning changed.
 - SPEC-002 §11 and provenance: the remaining mapping rows are verified
   against the standards' own texts (2026-12-09). CIDOC CRM 7.1.3 has no class
   for a name assignment (`E15` covers identifiers only); a name assignment is

@@ -302,8 +302,7 @@ are conceptual mappings, not a schema.
 | Partial dates (§8) | EDTF, ISO 8601 | `2026`, `2026-09` and `2026-09-29` are EDTF level 0 (reduced precision for year and for month), which the EDTF specification says are features of ISO 8601-1. The uncertainty and approximation qualifiers `?`, `~` and `%` are EDTF level 1, features of ISO 8601-2. | Verified: EDTF specification (2019-02-04); ISO 8601 not read |
 | Language and script tags (§8) | BCP 47 (RFC 5646) | A tag is language plus optional four-letter script subtag from ISO 15924, which follows the language subtag (§2.2.3); `uk-Latn` is Ukrainian in Latin script, as RFC 5646's own example `sr-Latn` is Serbian in Latin script. | Verified |
 
-The planned crosswalk spec will extend these and record where each loses
-information.
+SPEC-004 extends these and records where each loses information.
 
 ## 10. Review and automated assistance
 
