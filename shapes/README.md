@@ -6,7 +6,8 @@ specification is the authority; each shape message cites the rule it checks.
 
 | File | Content |
 |---|---|
-| [spec-001.ttl](spec-001.ttl) | The shapes |
+| [spec-001.ttl](spec-001.ttl) | The shapes for SPEC-001 §11 |
+| [spec-002.ttl](spec-002.ttl) | The shapes for the record-level rules of SPEC-002 §12 (proposed 2026-12-16, pending owner approval) |
 | [../core/core.ttl](../core/core.ttl) | The RDF names the shapes use, one per record element of SPEC-001 §4, §5.1, §5.3, §7, §10 (approved 0.1, see CHANGELOG) |
 | [tests/](tests/) | Example data: files named `valid-*` must conform, files named `invalid-*` must not |
 
@@ -33,12 +34,23 @@ vocabulary graph needs loading.
 Also checked: a `factor` (SPEC-005 §4.3) is one of the ten listed and sits only on an assertion of kind `assessment`; `indicators` is one non-empty text; a link carries at most one `note` (SPEC-001 §5.1), non-empty; a marker carries at most one `process_note` (SPEC-001 §10), non-empty. Also checked from SPEC-001 §4: the required elements, and a `basis` on a
 `finding` or an `assessment`.
 
+## SPEC-002 rules checked
+
+| SPEC-002 §12 | Checked |
+|---|---|
+| 1. names and identifiers are assignments with a basis | a `core:NameAssignment` has one non-empty `value`, one `name_type` of the six, one BCP 47 `language` (form only), one `subject` and at least one evidence link pointing at it. A `core:IdentifierAssignment` has one `value`, one `scheme`, one `subject` and a basis. That identity is an opaque `id` is not checked |
+| 2. status is one of §5 | a `core:Referent` has exactly one `referent_status` of the four, and exactly one `referent_kind` (any IRI, since a profile may add kinds). "A new referent starts as `candidate`" and "`fabricated` and `disproved` referents are kept" are properties over time: not checked |
+| 3, 4, 5, 6 | roles as events, matching, rejected matches and merges concern history and the whole store: not checked |
+| 7. profile policy | a profile's own declaration: not checked |
+
+A name or identifier assignment is also an assertion: data types it as both `core:Assertion` and its own class, so the SPEC-001 shapes apply to it too. Its period is `core:valid_time` and its review state `core:review`.
+
 ## Provenance
 
 - **Read:** SPEC-001 §3, §4, §5.1, §5.3, §6, §7, §8, §10, §11 and the
   vocabularies in [../vocab/](../vocab/).
 - **Checked:** both Turtle files parse; every concept IRI in the shapes exists
-  in `vocab/`; the 27 files in `tests/` give the expected result under pyshacl
+  in `vocab/`; the 42 files in `tests/` (all `spec-*.ttl` loaded together) give the expected result under pyshacl
   0.40.1, each invalid file failing for its intended rule (the output names it).
 - **Not checked:**
   - the shapes against the SHACL Recommendation's text beyond what pyshacl

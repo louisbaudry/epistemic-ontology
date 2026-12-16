@@ -24,6 +24,9 @@ SCHEMES = {
     "absence_state": "absence-states",
     "semantic_type": "quantity-types",
     "factor": "source-quality-factors",
+    "referent_kind": "referent-kinds",
+    "referent_status": "referent-statuses",
+    "name_type": "name-types",
 }
 # properties whose value is another node, given by IRI
 NODE_VALUED = ["subject", "asserter", "recorded_by", "supersedes", "contributed_by",

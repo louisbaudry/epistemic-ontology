@@ -1,0 +1,75 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix shape: <https://louisbaudry.github.io/epistemic-ontology/shapes/spec-002/> .
+
+# SHACL shapes for the record-level conformance rules of SPEC-002 12 (proposed, pending owner approval).
+# The specification is the authority; each shape cites the rule it checks.
+# A name or identifier assignment is also an assertion: data types it as both
+# core:Assertion and its own class, so the SPEC-001 shapes apply to it as well.
+# Not checked here: see shapes/README.md. The namespace base is unconfirmed.
+
+# --- SPEC-002 12 rule 2 (status) and 3-5: the referent record ----------------
+
+shape:Referent a sh:NodeShape ;
+    sh:targetClass core:Referent ;
+    sh:property [
+        sh:path core:referent_kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "SPEC-002 3: a referent has exactly one kind. A profile may add kinds, so the value is not restricted to the two of the core."
+    ] ;
+    sh:property [
+        sh:path core:referent_status ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:in ( vocab:referent-statuses-canonical vocab:referent-statuses-candidate
+                vocab:referent-statuses-fabricated vocab:referent-statuses-disproved ) ;
+        sh:message "SPEC-002 12.2: a referent has exactly one status, from the four of SPEC-002 5."
+    ] .
+
+# --- SPEC-002 12 rule 1: names and identifiers are assignments with a basis ---
+
+shape:NameAssignment a sh:NodeShape ;
+    sh:targetClass core:NameAssignment ;
+    sh:property [
+        sh:path core:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "SPEC-002 4: a name assignment has one non-empty value, as the source gives it. Names are never merged into one field."
+    ] ;
+    sh:property [
+        sh:path core:name_type ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:in ( vocab:name-types-legal vocab:name-types-alias vocab:name-types-transliteration
+                vocab:name-types-former vocab:name-types-brand vocab:name-types-other ) ;
+        sh:message "SPEC-002 4: a name has exactly one type, from the six listed."
+    ] ;
+    sh:property [
+        sh:path core:language ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:pattern "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$" ;
+        sh:message "SPEC-002 4: a name carries one BCP 47 language tag (the shape checks its form, not that the subtags are registered)."
+    ] ;
+    sh:property [
+        sh:path core:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "SPEC-002 4: a name assignment is about exactly one referent."
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath core:assertion ] ; sh:minCount 1 ;
+        sh:message "SPEC-002 4, 12.1: a name assignment has a basis: an evidence link (SPEC-001 5.1) that points at it."
+    ] .
+
+shape:IdentifierAssignment a sh:NodeShape ;
+    sh:targetClass core:IdentifierAssignment ;
+    sh:property [
+        sh:path core:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "SPEC-002 4: an identifier assignment has one non-empty value, as the source gives it."
+    ] ;
+    sh:property [
+        sh:path core:scheme ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ;
+        sh:message "SPEC-002 4: an identifier names its scheme (an IRI or a non-empty text)."
+    ] ;
+    sh:property [
+        sh:path core:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "SPEC-002 4: an identifier assignment is about exactly one referent."
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath core:assertion ] ; sh:minCount 1 ;
+        sh:message "SPEC-002 4, 12.1: an identifier assignment has a basis: an evidence link (SPEC-001 5.1) that points at it."
+    ] .
