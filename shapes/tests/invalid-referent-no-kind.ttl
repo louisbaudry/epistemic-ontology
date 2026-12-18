@@ -1,0 +1,8 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: fails (SPEC-002 3: no kind).
+
+ex:ref-1 a core:Referent ; core:referent_status vocab:referent-statuses-candidate .

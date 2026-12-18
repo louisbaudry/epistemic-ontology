@@ -133,3 +133,38 @@ core:date a rdf:Property ; rdfs:domain core:Automation ; rdfs:label "date"@en ;
     rdfs:comment "The date of the contribution, fixed at creation."@en .
 core:process_note a rdf:Property ; rdfs:domain core:Automation ; rdfs:label "process_note"@en ;
     rdfs:comment "Optional prose describing the process well enough to repeat its use: version, prompt or parameters, settings, training-data information, and any performance figures as the provider states them. Fixed at creation. A stated figure is the provider's claim about the process; it is not a likelihood or an analytic confidence (SPEC-001 10)."@en .
+
+# --- Persons and organisations (SPEC-002 4, 5) ---------------------------------
+# Proposed 2026-12-16, pending owner approval of the PR. A name or identifier
+# assignment is an assertion of its own (SPEC-002 4): data types it as both
+# core:Assertion and its own class, and reuses core:subject (the referent),
+# core:review (the status of SPEC-001 10) and core:valid_time (the period).
+# Its basis is an evidence link that points at it (core:assertion).
+
+core:Referent a rdfs:Class ;
+    rdfs:label "Referent"@en ;
+    rdfs:comment "Anything a statement can be about; SPEC-002 covers persons and organisations. Identity is the IRI, never a name (SPEC-002 4)."@en .
+
+core:NameAssignment a rdfs:Class ; rdfs:subClassOf core:Assertion ;
+    rdfs:label "Name assignment"@en ;
+    rdfs:comment "An assertion that a name is used for a referent (SPEC-002 4)."@en .
+
+core:IdentifierAssignment a rdfs:Class ; rdfs:subClassOf core:Assertion ;
+    rdfs:label "Identifier assignment"@en ;
+    rdfs:comment "An assertion that an identifier from a scheme belongs to a referent (SPEC-002 4)."@en .
+
+core:referent_kind a rdf:Property ; rdfs:domain core:Referent ; rdfs:range skos:Concept ;
+    rdfs:label "referent_kind"@en ;
+    rdfs:comment "Exactly one concept of the referent-kinds scheme (SPEC-002 3); a profile may add kinds."@en .
+core:referent_status a rdf:Property ; rdfs:domain core:Referent ; rdfs:range skos:Concept ;
+    rdfs:label "referent_status"@en ;
+    rdfs:comment "Exactly one concept of the referent-statuses scheme (SPEC-002 5)."@en .
+core:value a rdf:Property ; rdfs:label "value"@en ;
+    rdfs:comment "The name or identifier exactly as the source gives it (SPEC-002 4). Never normalised in place."@en .
+core:name_type a rdf:Property ; rdfs:domain core:NameAssignment ; rdfs:range skos:Concept ;
+    rdfs:label "name_type"@en ;
+    rdfs:comment "Exactly one concept of the name-types scheme (SPEC-002 4)."@en .
+core:scheme a rdf:Property ; rdfs:domain core:IdentifierAssignment ; rdfs:label "scheme"@en ;
+    rdfs:comment "The registry, domain or external dataset the identifier comes from (SPEC-002 4); an IRI or a text."@en .
+core:language a rdf:Property ; rdfs:domain core:NameAssignment ; rdfs:label "language"@en ;
+    rdfs:comment "BCP 47 tag of a name; an original and its transliteration carry different tags (SPEC-002 4)."@en .

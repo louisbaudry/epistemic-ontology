@@ -1,4 +1,4 @@
-"""Validate every file in this directory against ../spec-001.ttl.
+"""Validate every file in this directory against every ../spec-*.ttl together.
 
 A file named valid-*.ttl must conform; a file named invalid-*.ttl must not.
 Usage: python3 shapes/tests/run.py   (needs pyshacl and rdflib)
@@ -10,7 +10,9 @@ import rdflib
 from pyshacl import validate
 
 here = pathlib.Path(__file__).parent
-shapes = rdflib.Graph().parse(here.parent / "spec-001.ttl")
+shapes = rdflib.Graph()
+for shape_file in sorted(here.parent.glob("spec-*.ttl")):
+    shapes.parse(shape_file)
 failed = 0
 for path in sorted(here.glob("*.ttl")):
     conforms, _, text = validate(rdflib.Graph().parse(path), shacl_graph=shapes, inference="none")

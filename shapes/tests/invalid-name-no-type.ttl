@@ -1,0 +1,24 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: fails (SPEC-002 4: no name type).
+
+ex:n1 a core:Assertion, core:NameAssignment ;
+    core:kind vocab:assertion-kinds-claim ;
+    core:subject ex:ref-1 ;
+    core:content "Harbour Club" ;
+    core:asserted_at "2026-03-01T10:00:00Z"^^xsd:dateTime ;
+    core:asserter ex:agent-a ;
+    core:recorded_by ex:agent-b ;
+    core:review vocab:review-states-unreviewed ;
+    core:value "Harbour Club" ;
+    core:language "en" .
+
+ex:l-n1 a core:EvidenceLink ;
+    core:excerpt ex:x-1 ;
+    core:assertion ex:n1 ;
+    core:stance vocab:evidence-stances-supports .
+
+ex:x-1 a core:Excerpt ; core:text "The Harbour Club was founded in 1952."@en .

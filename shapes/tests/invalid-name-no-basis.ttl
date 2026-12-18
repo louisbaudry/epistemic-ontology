@@ -1,0 +1,18 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: fails (SPEC-002 12.1: a name assignment with no basis).
+
+ex:n1 a core:Assertion, core:NameAssignment ;
+    core:kind vocab:assertion-kinds-claim ;
+    core:subject ex:ref-1 ;
+    core:content "Harbour Club" ;
+    core:asserted_at "2026-03-01T10:00:00Z"^^xsd:dateTime ;
+    core:asserter ex:agent-a ;
+    core:recorded_by ex:agent-b ;
+    core:review vocab:review-states-unreviewed ;
+    core:value "Harbour Club" ;
+    core:name_type vocab:name-types-legal ;
+    core:language "en" .

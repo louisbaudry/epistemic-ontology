@@ -3,7 +3,7 @@
 1. context/spec-001.jsonld is up to date with core/core.ttl and vocab/*.ttl.
 2. Each context/examples/<name>.jsonld expands to the same RDF graph as
    shapes/tests/<name>.ttl.
-3. Each example conforms to shapes/spec-001.ttl.
+3. Each example conforms to shapes/spec-*.ttl.
 
 Usage: python3 context/run.py   (needs rdflib and pyshacl)
 """
@@ -16,7 +16,9 @@ from pyshacl import validate
 from rdflib.compare import isomorphic
 
 root = pathlib.Path(__file__).resolve().parent.parent
-shapes = rdflib.Graph().parse(root / "shapes" / "spec-001.ttl")
+shapes = rdflib.Graph()
+for shape_file in sorted((root / "shapes").glob("spec-*.ttl")):
+    shapes.parse(shape_file)
 failed = 0
 
 

@@ -6,6 +6,16 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- Proposal, pending owner approval (#44, SPEC-002 part): RDF names for SPEC-002
+  §3 to §5 in `core/core.ttl`: classes `Referent`, `NameAssignment` and
+  `IdentifierAssignment` (both subclasses of `Assertion`), properties
+  `referent_kind`, `referent_status`, `value`, `name_type`, `scheme` and
+  `language`. All new; no identifier reused or redefined. The proposed
+  `core:period` was dropped: an assignment's period is `core:valid_time`, its
+  status `core:review` and its basis an evidence link, all SPEC-001 names.
+  `shapes/spec-002.ttl` with 15 test files (3 valid, 12 invalid), one JSON-LD
+  example, the rebuilt `context/spec-001.jsonld` and both runners now load every
+  `spec-*.ttl`. SPEC-003's names follow in a separate PR.
 - SPEC-001 §9: the closing sentence now points at SPEC-004 instead of calling
   the crosswalk spec "planned". Wording only; no term or meaning changed.
 - SPEC-002 §11 and provenance: the remaining mapping rows are verified

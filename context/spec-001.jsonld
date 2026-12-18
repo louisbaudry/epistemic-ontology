@@ -12,7 +12,10 @@
     "Dependency": "core:Dependency",
     "EvidenceLink": "core:EvidenceLink",
     "Excerpt": "core:Excerpt",
+    "IdentifierAssignment": "core:IdentifierAssignment",
+    "NameAssignment": "core:NameAssignment",
     "Quantity": "core:Quantity",
+    "Referent": "core:Referent",
     "absence_state": {
       "@id": "core:absence_state",
       "@type": "@vocab",
@@ -114,6 +117,9 @@
         "project-conclusion": "vocab:assertion-kinds-project-conclusion"
       }
     },
+    "language": {
+      "@id": "core:language"
+    },
     "likelihood": {
       "@id": "core:likelihood",
       "@type": "@vocab",
@@ -125,6 +131,18 @@
         "unlikely": "vocab:likelihood-bands-unlikely",
         "very-likely": "vocab:likelihood-bands-very-likely",
         "very-unlikely": "vocab:likelihood-bands-very-unlikely"
+      }
+    },
+    "name_type": {
+      "@id": "core:name_type",
+      "@type": "@vocab",
+      "@context": {
+        "alias": "vocab:name-types-alias",
+        "brand": "vocab:name-types-brand",
+        "former": "vocab:name-types-former",
+        "legal": "vocab:name-types-legal",
+        "other": "vocab:name-types-other",
+        "transliteration": "vocab:name-types-transliteration"
       }
     },
     "note": {
@@ -146,6 +164,24 @@
       "@id": "core:recorded_by",
       "@type": "@id"
     },
+    "referent_kind": {
+      "@id": "core:referent_kind",
+      "@type": "@vocab",
+      "@context": {
+        "organisation": "vocab:referent-kinds-organisation",
+        "person": "vocab:referent-kinds-person"
+      }
+    },
+    "referent_status": {
+      "@id": "core:referent_status",
+      "@type": "@vocab",
+      "@context": {
+        "candidate": "vocab:referent-statuses-candidate",
+        "canonical": "vocab:referent-statuses-canonical",
+        "disproved": "vocab:referent-statuses-disproved",
+        "fabricated": "vocab:referent-statuses-fabricated"
+      }
+    },
     "review": {
       "@id": "core:review",
       "@type": "@vocab",
@@ -157,6 +193,9 @@
     },
     "role": {
       "@id": "core:role"
+    },
+    "scheme": {
+      "@id": "core:scheme"
     },
     "semantic_type": {
       "@id": "core:semantic_type",
@@ -193,6 +232,9 @@
     },
     "valid_time": {
       "@id": "core:valid_time"
+    },
+    "value": {
+      "@id": "core:value"
     },
     "withdrawn_reason": {
       "@id": "core:withdrawn_reason"

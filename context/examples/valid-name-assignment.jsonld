@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "../spec-001.jsonld",
+    {
+      "ex": "https://example.org/"
+    }
+  ],
+  "@graph": [
+    {
+      "id": "ex:ref-1",
+      "type": "Referent",
+      "referent_kind": "organisation",
+      "referent_status": "candidate"
+    },
+    {
+      "id": "ex:n1",
+      "type": ["Assertion", "NameAssignment"],
+      "kind": "claim",
+      "subject": "ex:ref-1",
+      "content": "Harbour Club",
+      "asserted_at": "2026-03-01T10:00:00Z",
+      "asserter": "ex:agent-a",
+      "recorded_by": "ex:agent-b",
+      "review": "unreviewed",
+      "value": "Harbour Club",
+      "name_type": "legal",
+      "language": "en"
+    },
+    {
+      "id": "ex:l-n1",
+      "type": "EvidenceLink",
+      "excerpt": "ex:x-1",
+      "assertion": "ex:n1",
+      "stance": "supports"
+    },
+    {
+      "id": "ex:x-1",
+      "type": "Excerpt",
+      "text": {
+        "@value": "The Harbour Club was founded in 1952.",
+        "@language": "en"
+      }
+    }
+  ]
+}
