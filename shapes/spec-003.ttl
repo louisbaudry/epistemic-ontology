@@ -1,0 +1,89 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix shape: <https://louisbaudry.github.io/epistemic-ontology/shapes/spec-003/> .
+
+# SHACL shapes for the record-level conformance rules of SPEC-003 10 (proposed, pending owner approval).
+# The specification is the authority; each shape cites the rule it checks.
+# Not checked here: see shapes/README.md. The namespace base is unconfirmed.
+
+# --- SPEC-003 10 rule 7: a holding states its completeness; truncation ---------
+
+shape:Holding a sh:NodeShape ;
+    sh:targetClass core:Holding ;
+    sh:property [
+        sh:path core:completeness ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:in ( vocab:completeness-values-original vocab:completeness-values-archival-copy
+                vocab:completeness-values-derivative vocab:completeness-values-screenshot
+                vocab:completeness-values-transcript vocab:completeness-values-fragment
+                vocab:completeness-values-metadata-only ) ;
+        sh:message "SPEC-003 4, 10.7: a holding states exactly one completeness value, from the seven listed."
+    ] ;
+    sh:property [
+        sh:path core:custodian ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "SPEC-003 4.2: a holding names exactly one custodian; possession is never assumed from a citation."
+    ] ;
+    sh:property [
+        sh:path core:truncated ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:message "SPEC-003 4.6: the truncated flag is one boolean."
+    ] ;
+    sh:property [
+        sh:path core:captured_length ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+        sh:message "SPEC-003 4.6: a captured length is one non-negative integer."
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path core:truncated ; sh:not [ sh:hasValue true ] ] ]
+        [ sh:property [ sh:path core:captured_length ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "SPEC-003 4.6, 5.1.2, 10.7: a truncated holding records the captured length." .
+
+# --- SPEC-003 10 rule 4: a capture records its agent and original time ---------
+
+shape:Capture a sh:NodeShape ;
+    sh:targetClass core:Capture ;
+    sh:property [
+        sh:path core:capturing_agent ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "SPEC-003 5.1, 10.4: a capture records exactly one capturing agent."
+    ] ;
+    sh:property [
+        sh:path core:original_capture_time ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "SPEC-003 5.1, 10.4: a capture records exactly one original capture time, a dateTime."
+    ] ;
+    sh:property [
+        sh:path core:retrieval_time ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "SPEC-003 5.1: a capture records exactly one retrieval time, a dateTime."
+    ] .
+
+# --- SPEC-003 10 rule 3 (anchoring) and 6: an excerpt that states its kind -----
+# Opt-in by core:excerpt_kind, since SPEC-001 excerpts predate SPEC-003 and carry no anchor.
+
+shape:ExcerptKind a sh:NodeShape ;
+    sh:targetSubjectsOf core:excerpt_kind ;
+    sh:property [
+        sh:path core:excerpt_kind ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:in ( vocab:excerpt-kinds-quotation vocab:excerpt-kinds-paraphrase vocab:excerpt-kinds-summary ) ;
+        sh:message "SPEC-003 7: an excerpt has exactly one kind: quotation, paraphrase or summary."
+    ] ;
+    sh:property [
+        sh:path core:anchor ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class core:Representation ;
+        sh:message "SPEC-003 6, 10.3: an excerpt targets exactly one pinned preserved representation, never a live locator alone."
+    ] .
+
+shape:Anchor a sh:NodeShape ;
+    sh:targetSubjectsOf core:anchor ;
+    sh:property [
+        sh:path core:anchor ; sh:nodeKind sh:IRI ; sh:class core:Representation ;
+        sh:message "SPEC-003 6, 10.3: an anchor is a preserved representation (a core:Representation), never a live locator alone."
+    ] .
+
+# --- SPEC-003 10 rule 8: a rights position is stated ---------------------------
+
+shape:RightsPosition a sh:NodeShape ;
+    sh:targetSubjectsOf core:rights_position ;
+    sh:property [
+        sh:path core:rights_position ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ;
+        sh:message "SPEC-003 8, 10.8: a rights position is one non-empty value, with unknown as an explicit value, never a blank."
+    ] .

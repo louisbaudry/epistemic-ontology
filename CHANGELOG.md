@@ -6,6 +6,15 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- Proposal, pending owner approval (#44, SPEC-003 part): RDF names for SPEC-003
+  §4 to §8 in `core/core.ttl`: classes `Holding`, `Representation` and
+  `Capture`; properties `completeness`, `truncated`, `captured_length`,
+  `custodian`, `anchor`, `capturing_agent`, `original_capture_time`,
+  `retrieval_time`, `excerpt_kind` and `rights_position`. All new; none reuses
+  or redefines an identifier. No class or link names for an item, a source or
+  a holding-to-representation relation were added. `shapes/spec-003.ttl` with
+  12 test files, one JSON-LD example, and the rebuilt `context/spec-001.jsonld`.
+  The anchoring rule is opt-in by `excerpt_kind` (see `shapes/README.md`).
 - Proposal, pending owner approval (#44, SPEC-002 part): RDF names for SPEC-002
   §3 to §5 in `core/core.ttl`: classes `Referent`, `NameAssignment` and
   `IdentifierAssignment` (both subclasses of `Assertion`), properties

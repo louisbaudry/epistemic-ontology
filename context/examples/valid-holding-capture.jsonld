@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "../spec-001.jsonld",
+    {
+      "ex": "https://example.org/"
+    }
+  ],
+  "@graph": [
+    {
+      "id": "ex:h1",
+      "type": "Holding",
+      "completeness": "archival-copy",
+      "custodian": "ex:archive-a"
+    },
+    {
+      "id": "ex:h2",
+      "type": "Holding",
+      "completeness": "fragment",
+      "custodian": "ex:archive-a",
+      "truncated": true,
+      "captured_length": 20480
+    },
+    {
+      "id": "ex:r1",
+      "type": "Representation"
+    },
+    {
+      "id": "ex:cap1",
+      "type": "Capture",
+      "capturing_agent": "ex:archive-b",
+      "original_capture_time": "2026-02-01T08:00:00Z",
+      "retrieval_time": "2026-02-03T09:30:00Z"
+    },
+    {
+      "id": "ex:src1",
+      "rights_position": "unknown"
+    }
+  ]
+}

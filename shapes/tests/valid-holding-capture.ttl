@@ -1,0 +1,21 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: conforms.
+
+ex:h1 a core:Holding ;
+    core:completeness vocab:completeness-values-archival-copy ;
+    core:custodian ex:archive-a .
+ex:h2 a core:Holding ;
+    core:completeness vocab:completeness-values-fragment ;
+    core:custodian ex:archive-a ;
+    core:truncated true ;
+    core:captured_length 20480 .
+ex:r1 a core:Representation .
+ex:cap1 a core:Capture ;
+    core:capturing_agent ex:archive-b ;
+    core:original_capture_time "2026-02-01T08:00:00Z"^^xsd:dateTime ;
+    core:retrieval_time "2026-02-03T09:30:00Z"^^xsd:dateTime .
+ex:src1 core:rights_position "unknown" .

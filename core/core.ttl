@@ -168,3 +168,50 @@ core:scheme a rdf:Property ; rdfs:domain core:IdentifierAssignment ; rdfs:label 
     rdfs:comment "The registry, domain or external dataset the identifier comes from (SPEC-002 4); an IRI or a text."@en .
 core:language a rdf:Property ; rdfs:domain core:NameAssignment ; rdfs:label "language"@en ;
     rdfs:comment "BCP 47 tag of a name; an original and its transliteration carry different tags (SPEC-002 4)."@en .
+
+# --- Sources, captures and excerpts (SPEC-003 4, 5, 6, 7, 8) ----------------------
+# Proposed 2026-12-16 (second part, pending owner approval of the PR). An
+# excerpt that states its kind (core:excerpt_kind) is anchored on a
+# core:Representation through core:anchor (SPEC-003 6). The links between an
+# item, its holdings and their representations are not given names here.
+
+core:Holding a rdfs:Class ;
+    rdfs:label "Holding"@en ;
+    rdfs:comment "The statement that a custodian possesses an item, in preserved representations, at a stated completeness (SPEC-003 4)."@en .
+
+core:Representation a rdfs:Class ;
+    rdfs:label "Representation"@en ;
+    rdfs:comment "One preserved form of a holding: the original bytes as acquired, or a derivative of them. The target of an anchor (SPEC-003 2, 6)."@en .
+
+core:Capture a rdfs:Class ;
+    rdfs:label "Capture"@en ;
+    rdfs:comment "An event in which a custodian acquired a state of an original resource and produced a holding (SPEC-003 5.1)."@en .
+
+core:completeness a rdf:Property ; rdfs:domain core:Holding ; rdfs:range skos:Concept ;
+    rdfs:label "completeness"@en ;
+    rdfs:comment "Exactly one concept of the completeness-values scheme; stated, never implied (SPEC-003 4)."@en .
+core:truncated a rdf:Property ; rdfs:domain core:Holding ; rdfs:range xsd:boolean ;
+    rdfs:label "truncated"@en ;
+    rdfs:comment "True when the capture was cut short. Not the completeness value `fragment` (SPEC-003 4.6)."@en .
+core:captured_length a rdf:Property ; rdfs:domain core:Holding ; rdfs:range xsd:integer ;
+    rdfs:label "captured_length"@en ;
+    rdfs:comment "The captured length of a truncated holding, in the unit its record states (SPEC-003 4.6, 5.1)."@en .
+core:custodian a rdf:Property ; rdfs:domain core:Holding ; rdfs:label "custodian"@en ;
+    rdfs:comment "The agent that holds the copy; not necessarily the project (SPEC-003 2, 4.2)."@en .
+core:anchor a rdf:Property ; rdfs:domain core:Excerpt ; rdfs:range core:Representation ;
+    rdfs:label "anchor"@en ;
+    rdfs:comment "The pinned preserved representation an excerpt targets; never a live locator alone (SPEC-003 6)."@en .
+core:capturing_agent a rdf:Property ; rdfs:domain core:Capture ; rdfs:label "capturing_agent"@en ;
+    rdfs:comment "Who made the capture; the custodian only if the custodian made it (SPEC-003 5.1, 5.3)."@en .
+core:original_capture_time a rdf:Property ; rdfs:domain core:Capture ; rdfs:range xsd:dateTime ;
+    rdfs:label "original_capture_time"@en ;
+    rdfs:comment "When the state of the resource was acquired (SPEC-003 5.1)."@en .
+core:retrieval_time a rdf:Property ; rdfs:domain core:Capture ; rdfs:range xsd:dateTime ;
+    rdfs:label "retrieval_time"@en ;
+    rdfs:comment "When this custodian obtained the holding; differs from the original capture time for a third-party capture (SPEC-003 5.1)."@en .
+core:excerpt_kind a rdf:Property ; rdfs:domain core:Excerpt ; rdfs:range skos:Concept ;
+    rdfs:label "excerpt_kind"@en ;
+    rdfs:comment "Exactly one concept of the excerpt-kinds scheme: quotation, paraphrase or summary (SPEC-003 7)."@en .
+core:rights_position a rdf:Property ; rdfs:label "rights_position"@en ;
+    rdfs:comment "A source's rights position, with `unknown` as an explicit value, never a blank (SPEC-003 8)."@en .
+

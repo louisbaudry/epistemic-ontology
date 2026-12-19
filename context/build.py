@@ -27,10 +27,16 @@ SCHEMES = {
     "referent_kind": "referent-kinds",
     "referent_status": "referent-statuses",
     "name_type": "name-types",
+    "completeness": "completeness-values",
+    "excerpt_kind": "excerpt-kinds",
 }
 # properties whose value is another node, given by IRI
 NODE_VALUED = ["subject", "asserter", "recorded_by", "supersedes", "contributed_by",
-               "excerpt", "assertion", "assessment", "dependent", "assumption"]
+               "excerpt", "assertion", "assessment", "dependent", "assumption",
+               "anchor", "custodian", "capturing_agent"]
+# properties whose value is a typed literal
+TYPED = {"asserted_at": "xsd:dateTime", "original_capture_time": "xsd:dateTime",
+         "retrieval_time": "xsd:dateTime", "captured_length": "xsd:integer"}
 
 
 def build():
@@ -47,8 +53,8 @@ def build():
         entry = {"@id": "core:" + name}
         if name in NODE_VALUED:
             entry["@type"] = "@id"
-        if name == "asserted_at":
-            entry["@type"] = "xsd:dateTime"
+        if name in TYPED:
+            entry["@type"] = TYPED[name]
         if name in SCHEMES:
             scheme = rdflib.URIRef(VOCAB + SCHEMES[name])
             scoped = {}
