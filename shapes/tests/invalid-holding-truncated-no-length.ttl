@@ -1,0 +1,11 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: fails (SPEC-003 4.6: truncated without a captured length).
+
+ex:h1 a core:Holding ;
+    core:completeness vocab:completeness-values-original ;
+    core:custodian ex:archive-a ;
+    core:truncated true .

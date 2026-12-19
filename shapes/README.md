@@ -8,6 +8,7 @@ specification is the authority; each shape message cites the rule it checks.
 |---|---|
 | [spec-001.ttl](spec-001.ttl) | The shapes for SPEC-001 §11 |
 | [spec-002.ttl](spec-002.ttl) | The shapes for the record-level rules of SPEC-002 §12 (proposed 2026-12-16, pending owner approval) |
+| [spec-003.ttl](spec-003.ttl) | The shapes for the record-level rules of SPEC-003 §10 (proposed 2026-12-18, pending owner approval) |
 | [../core/core.ttl](../core/core.ttl) | The RDF names the shapes use, one per record element of SPEC-001 §4, §5.1, §5.3, §7, §10 (approved 0.1, see CHANGELOG) |
 | [tests/](tests/) | Example data: files named `valid-*` must conform, files named `invalid-*` must not |
 
@@ -45,12 +46,24 @@ Also checked: a `factor` (SPEC-005 §4.3) is one of the ten listed and sits only
 
 A name or identifier assignment is also an assertion: data types it as both `core:Assertion` and its own class, so the SPEC-001 shapes apply to it too. Its period is `core:valid_time` and its review state `core:review`.
 
+## SPEC-003 rules checked
+
+| SPEC-003 §10 | Checked |
+|---|---|
+| 3. every excerpt targets a pinned preserved representation | an excerpt that states its kind (`core:excerpt_kind`, one of the three of §7) has exactly one `core:anchor`, and an anchor is a `core:Representation`, so a live locator alone fails. This is opt-in by `excerpt_kind`: SPEC-001 excerpts predate SPEC-003 and carry no anchor, so requiring one on every `core:Excerpt` would fail the SPEC-001 examples. A profile that adopts SPEC-003 requires `excerpt_kind` |
+| 4. successive captures are separate holdings with agent and original time | a `core:Capture` has one capturing agent, one original capture time and one retrieval time. That captures of one locator are separate holdings in a series is a relation across records: not checked |
+| 7. a holding states its completeness | a `core:Holding` has exactly one completeness of the seven and one custodian; a holding with `truncated true` has a `captured_length` (a non-negative integer). That a truncated or non-original holding is not presented as the document concerns presentation: not checked |
+| 8. a rights position is stated | a record that carries `core:rights_position` has exactly one non-empty value (`unknown` is a value). That every source record carries one is not checked: the core has no source class |
+| 1, 2, 5, 6 | one identifier per layer, translations never replacing originals, no capture the custodian did not make, no quotation derived from a paraphrase: these need the links between records or judgement about them: not checked |
+
+The links from an item to its holdings and from a holding to its representations are not named, so "exactly one item" and "a copy held elsewhere has no representation link" are not checked.
+
 ## Provenance
 
 - **Read:** SPEC-001 §3, §4, §5.1, §5.3, §6, §7, §8, §10, §11 and the
   vocabularies in [../vocab/](../vocab/).
 - **Checked:** both Turtle files parse; every concept IRI in the shapes exists
-  in `vocab/`; the 42 files in `tests/` (all `spec-*.ttl` loaded together) give the expected result under pyshacl
+  in `vocab/`; the 54 files in `tests/` (all `spec-*.ttl` loaded together) give the expected result under pyshacl
   0.40.1, each invalid file failing for its intended rule (the output names it).
 - **Not checked:**
   - the shapes against the SHACL Recommendation's text beyond what pyshacl
