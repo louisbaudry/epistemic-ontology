@@ -50,10 +50,10 @@ A name or identifier assignment is also an assertion: data types it as both `cor
 
 | SPEC-003 §10 | Checked |
 |---|---|
-| 3. every excerpt targets a pinned preserved representation | an excerpt that states its kind (, one of the three of §7) has exactly one , and an anchor is a , so a live locator alone fails. This is opt-in by : SPEC-001 excerpts predate SPEC-003 and carry no anchor, so requiring one on every  would fail the SPEC-001 examples. A profile that adopts SPEC-003 requires  |
-| 4. successive captures are separate holdings with agent and original time | a  has one capturing agent, one original capture time and one retrieval time. That captures of one locator are separate holdings in a series is a relation across records: not checked |
-| 7. a holding states its completeness | a  has exactly one completeness of the seven and one custodian; a holding with  has a  (a non-negative integer). That a truncated or non-original holding is not presented as the document concerns presentation: not checked |
-| 8. a rights position is stated | a record that carries  has exactly one non-empty value ( is a value). That every source record carries one is not checked: the core has no source class |
+| 3. every excerpt targets a pinned preserved representation | an excerpt that states its kind (`core:excerpt_kind`, one of the three of §7) has exactly one `core:anchor`, and an anchor is a `core:Representation`, so a live locator alone fails. This is opt-in by `excerpt_kind`: SPEC-001 excerpts predate SPEC-003 and carry no anchor, so requiring one on every `core:Excerpt` would fail the SPEC-001 examples. A profile that adopts SPEC-003 requires `excerpt_kind` |
+| 4. successive captures are separate holdings with agent and original time | a `core:Capture` has one capturing agent, one original capture time and one retrieval time. That captures of one locator are separate holdings in a series is a relation across records: not checked |
+| 7. a holding states its completeness | a `core:Holding` has exactly one completeness of the seven and one custodian; a holding with `truncated true` has a `captured_length` (a non-negative integer). That a truncated or non-original holding is not presented as the document concerns presentation: not checked |
+| 8. a rights position is stated | a record that carries `core:rights_position` has exactly one non-empty value (`unknown` is a value). That every source record carries one is not checked: the core has no source class |
 | 1, 2, 5, 6 | one identifier per layer, translations never replacing originals, no capture the custodian did not make, no quotation derived from a paraphrase: these need the links between records or judgement about them: not checked |
 
 The links from an item to its holdings and from a holding to its representations are not named, so "exactly one item" and "a copy held elsewhere has no representation link" are not checked.
