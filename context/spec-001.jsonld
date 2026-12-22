@@ -9,13 +9,16 @@
     "Assertion": "core:Assertion",
     "Assessment": "core:Assessment",
     "Automation": "core:Automation",
+    "Capture": "core:Capture",
     "Dependency": "core:Dependency",
     "EvidenceLink": "core:EvidenceLink",
     "Excerpt": "core:Excerpt",
+    "Holding": "core:Holding",
     "IdentifierAssignment": "core:IdentifierAssignment",
     "NameAssignment": "core:NameAssignment",
     "Quantity": "core:Quantity",
     "Referent": "core:Referent",
+    "Representation": "core:Representation",
     "absence_state": {
       "@id": "core:absence_state",
       "@type": "@vocab",
@@ -41,6 +44,10 @@
         "not-assessed": "vocab:analytic-confidence-levels-not-assessed"
       }
     },
+    "anchor": {
+      "@id": "core:anchor",
+      "@type": "@id"
+    },
     "asserted_at": {
       "@id": "core:asserted_at",
       "@type": "xsd:dateTime"
@@ -64,11 +71,36 @@
     "basis": {
       "@id": "core:basis"
     },
+    "captured_length": {
+      "@id": "core:captured_length",
+      "@type": "xsd:integer"
+    },
+    "capturing_agent": {
+      "@id": "core:capturing_agent",
+      "@type": "@id"
+    },
+    "completeness": {
+      "@id": "core:completeness",
+      "@type": "@vocab",
+      "@context": {
+        "archival-copy": "vocab:completeness-values-archival-copy",
+        "derivative": "vocab:completeness-values-derivative",
+        "fragment": "vocab:completeness-values-fragment",
+        "metadata-only": "vocab:completeness-values-metadata-only",
+        "original": "vocab:completeness-values-original",
+        "screenshot": "vocab:completeness-values-screenshot",
+        "transcript": "vocab:completeness-values-transcript"
+      }
+    },
     "content": {
       "@id": "core:content"
     },
     "contributed_by": {
       "@id": "core:contributed_by",
+      "@type": "@id"
+    },
+    "custodian": {
+      "@id": "core:custodian",
       "@type": "@id"
     },
     "date": {
@@ -81,6 +113,15 @@
     "excerpt": {
       "@id": "core:excerpt",
       "@type": "@id"
+    },
+    "excerpt_kind": {
+      "@id": "core:excerpt_kind",
+      "@type": "@vocab",
+      "@context": {
+        "paraphrase": "vocab:excerpt-kinds-paraphrase",
+        "quotation": "vocab:excerpt-kinds-quotation",
+        "summary": "vocab:excerpt-kinds-summary"
+      }
     },
     "factor": {
       "@id": "core:factor",
@@ -148,6 +189,10 @@
     "note": {
       "@id": "core:note"
     },
+    "original_capture_time": {
+      "@id": "core:original_capture_time",
+      "@type": "xsd:dateTime"
+    },
     "original_expression": {
       "@id": "core:original_expression"
     },
@@ -182,6 +227,10 @@
         "fabricated": "vocab:referent-statuses-fabricated"
       }
     },
+    "retrieval_time": {
+      "@id": "core:retrieval_time",
+      "@type": "xsd:dateTime"
+    },
     "review": {
       "@id": "core:review",
       "@type": "@vocab",
@@ -190,6 +239,9 @@
         "reviewed": "vocab:review-states-reviewed",
         "unreviewed": "vocab:review-states-unreviewed"
       }
+    },
+    "rights_position": {
+      "@id": "core:rights_position"
     },
     "role": {
       "@id": "core:role"
@@ -229,6 +281,9 @@
     },
     "text": {
       "@id": "core:text"
+    },
+    "truncated": {
+      "@id": "core:truncated"
     },
     "valid_time": {
       "@id": "core:valid_time"

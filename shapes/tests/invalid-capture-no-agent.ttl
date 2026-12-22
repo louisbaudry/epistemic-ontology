@@ -1,0 +1,10 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: fails (SPEC-003 10.4: no capturing agent).
+
+ex:cap1 a core:Capture ;
+    core:original_capture_time "2026-02-01T08:00:00Z"^^xsd:dateTime ;
+    core:retrieval_time "2026-02-03T09:30:00Z"^^xsd:dateTime .

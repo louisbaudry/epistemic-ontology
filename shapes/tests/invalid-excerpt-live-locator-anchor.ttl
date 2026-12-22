@@ -1,0 +1,11 @@
+@prefix core: <https://louisbaudry.github.io/epistemic-ontology/core/> .
+@prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/> .
+
+# Invented, neutral example data. Expected: fails (SPEC-003 10.3: anchored on a live locator, not a representation).
+
+ex:x1 a core:Excerpt ;
+    core:excerpt_kind vocab:excerpt-kinds-quotation ;
+    core:text "The Harbour Club was founded in 1952."@en ;
+    core:anchor <https://example.org/live/page> .
