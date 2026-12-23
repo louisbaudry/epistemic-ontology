@@ -5,7 +5,7 @@
 @prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
 @prefix shape: <https://louisbaudry.github.io/epistemic-ontology/shapes/spec-003/> .
 
-# SHACL shapes for the record-level conformance rules of SPEC-003 10 (proposed, pending owner approval).
+# SHACL shapes for the record-level conformance rules of SPEC-003 10 (approved 0.1, 2026-12-22).
 # The specification is the authority; each shape cites the rule it checks.
 # Not checked here: see shapes/README.md. The namespace base is unconfirmed.
 

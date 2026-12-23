@@ -5,7 +5,7 @@
 @prefix vocab: <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
 @prefix shape: <https://louisbaudry.github.io/epistemic-ontology/shapes/spec-002/> .
 
-# SHACL shapes for the record-level conformance rules of SPEC-002 12 (proposed, pending owner approval).
+# SHACL shapes for the record-level conformance rules of SPEC-002 12 (approved 0.1, 2026-12-18).
 # The specification is the authority; each shape cites the rule it checks.
 # A name or identifier assignment is also an assertion: data types it as both
 # core:Assertion and its own class, so the SPEC-001 shapes apply to it as well.

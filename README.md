@@ -49,9 +49,9 @@ Project profiles     one short document per adopting project, kept in that proje
 
 Vocabularies as SKOS: approved 0.1 in [vocab/](vocab/), 18 concept schemes for
 the controlled values the specifications define. SHACL shapes for the SPEC-001
-conformance rules, approved 0.1, in [shapes/](shapes/), with the RDF names they
-use in [core/](core/) (approved 0.1). A JSON-LD context for the SPEC-001 record
-elements, approved 0.1, in [context/](context/). Reference texts of standards
+conformance rules and the record-level rules of SPEC-002 and SPEC-003, approved 0.1, in [shapes/](shapes/), with the RDF names they
+use in [core/](core/) (approved 0.1). A JSON-LD context for the record
+elements of SPEC-001 to SPEC-003, approved 0.1, in [context/](context/). Reference texts of standards
 the specifications cite, kept as supplied (any change is stated in the file), in [references/](references/): they
 are third-party documents, not this repository's work, and are outside its
 licence (see Licence).
