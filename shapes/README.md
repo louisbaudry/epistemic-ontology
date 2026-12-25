@@ -1,14 +1,14 @@
 # Shapes
 
-SHACL shapes for the conformance rules of [SPEC-001 §11](../specs/SPEC-001-core-assertion.md).
+SHACL shapes for the conformance rules of [SPEC-001 §11](../specs/SPEC-001-core-assertion.md), the record-level rules of SPEC-002 §12 and of SPEC-003 §10.
 **Version 0.1, approved by the owner on 2026-10-15.** The
 specification is the authority; each shape message cites the rule it checks.
 
 | File | Content |
 |---|---|
 | [spec-001.ttl](spec-001.ttl) | The shapes for SPEC-001 §11 |
-| [spec-002.ttl](spec-002.ttl) | The shapes for the record-level rules of SPEC-002 §12 (proposed 2026-12-16, pending owner approval) |
-| [spec-003.ttl](spec-003.ttl) | The shapes for the record-level rules of SPEC-003 §10 (proposed 2026-12-18, pending owner approval) |
+| [spec-002.ttl](spec-002.ttl) | The shapes for the record-level rules of SPEC-002 §12 (proposed 2026-12-16, approved 2026-12-18) |
+| [spec-003.ttl](spec-003.ttl) | The shapes for the record-level rules of SPEC-003 §10 (proposed 2026-12-18, approved 2026-12-22) |
 | [../core/core.ttl](../core/core.ttl) | The RDF names the shapes use, one per record element of SPEC-001 §4, §5.1, §5.3, §7, §10 (approved 0.1, see CHANGELOG) |
 | [tests/](tests/) | Example data: files named `valid-*` must conform, files named `invalid-*` must not |
 

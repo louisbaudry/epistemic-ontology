@@ -1,6 +1,6 @@
 # JSON-LD context
 
-A JSON-LD 1.1 context for the record elements of [SPEC-001](../specs/SPEC-001-core-assertion.md) and, once approved, the SPEC-002 names in `core/core.ttl`. The file keeps its `spec-001` name; renaming it would break every reference to it.
+A JSON-LD 1.1 context for the record elements of [SPEC-001](../specs/SPEC-001-core-assertion.md) and the SPEC-002 and SPEC-003 names in `core/core.ttl`. The file keeps its `spec-001` name; renaming it would break every reference to it.
 **Version 0.1, approved by the owner on 2026-10-15.** It adds no
 term: every name comes from [../core/core.ttl](../core/core.ttl) (approved 0.1)
 and every value from [../vocab/](../vocab/).
@@ -53,5 +53,5 @@ pull request and on pushes to `main` (`.github/workflows/checks.yml`, pyshacl
   with a second processor (only rdflib was run); the IRIs, since the namespace
   base is unconfirmed until GitHub Pages is enabled; the context loaded from a
   URL (it is referenced by a relative path).
-- **Out of scope:** terms of SPEC-002 to SPEC-004, which have no RDF terms yet.
+- **Out of scope:** terms of SPEC-004, which has no RDF terms.
 - Examples use invented, neutral subjects.

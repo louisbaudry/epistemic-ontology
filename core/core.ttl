@@ -135,7 +135,7 @@ core:process_note a rdf:Property ; rdfs:domain core:Automation ; rdfs:label "pro
     rdfs:comment "Optional prose describing the process well enough to repeat its use: version, prompt or parameters, settings, training-data information, and any performance figures as the provider states them. Fixed at creation. A stated figure is the provider's claim about the process; it is not a likelihood or an analytic confidence (SPEC-001 10)."@en .
 
 # --- Persons and organisations (SPEC-002 4, 5) ---------------------------------
-# Proposed 2026-12-16, pending owner approval of the PR. A name or identifier
+# Proposed 2026-12-16, approved 2026-12-18 (merged with the PR). A name or identifier
 # assignment is an assertion of its own (SPEC-002 4): data types it as both
 # core:Assertion and its own class, and reuses core:subject (the referent),
 # core:review (the status of SPEC-001 10) and core:valid_time (the period).
@@ -170,7 +170,7 @@ core:language a rdf:Property ; rdfs:domain core:NameAssignment ; rdfs:label "lan
     rdfs:comment "BCP 47 tag of a name; an original and its transliteration carry different tags (SPEC-002 4)."@en .
 
 # --- Sources, captures and excerpts (SPEC-003 4, 5, 6, 7, 8) ----------------------
-# Proposed 2026-12-16 (second part, pending owner approval of the PR). An
+# Proposed 2026-12-16 (second part), approved 2026-12-22 (merged with the PR). An
 # excerpt that states its kind (core:excerpt_kind) is anchored on a
 # core:Representation through core:anchor (SPEC-003 6). The links between an
 # item, its holdings and their representations are not given names here.

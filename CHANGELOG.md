@@ -6,6 +6,11 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- Approval recorded (#58): the SPEC-002 RDF names and shapes (PR #55, merged
+  2026-12-18) and the SPEC-003 RDF names and shapes (PR #57, merged
+  2026-12-22) are approved 0.1; the "proposed, pending owner approval" markers
+  in `core/core.ttl`, `shapes/` and the READMEs are replaced by these dates.
+  The README paragraphs now cover all three specs. No term added or changed.
 - Proposal, pending owner approval (#44, SPEC-003 part): RDF names for SPEC-003
   §4 to §8 in `core/core.ttl`: classes `Holding`, `Representation` and
   `Capture`; properties `completeness`, `truncated`, `captured_length`,
