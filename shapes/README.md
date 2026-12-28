@@ -73,6 +73,7 @@ The links from an item to its holdings and from a holding to its representations
     EDTF needs its own shape);
   - profile dimensions (rule 4 names them): a profile adds its own shapes;
   - checks across records (history, redirects), which need the whole store;
-  - the IRIs themselves: the namespace base is unconfirmed until GitHub Pages
-    is enabled.
+  - that the IRIs resolve: the namespace base is confirmed (GitHub Pages serves
+    the `.ttl` files), but a term IRI such as `core:Assertion` is an identifier
+    and returns no page.
 - **Examples** use invented, neutral subjects.

@@ -6,6 +6,13 @@ version and the old term is deprecated, not removed.
 
 ## 0.1.0 — unreleased
 
+- Namespace base confirmed (#59): the base `https://louisbaudry.github.io/epistemic-ontology/`
+  is kept and GitHub Pages is enabled on `main` (owner, 2026-12-28). Checked
+  that `core/core.ttl`, `vocab/*.ttl` and `shapes/*.ttl` are served (HTTP 200,
+  `text/turtle`). Not changed: a term IRI such as `core/Assertion` or a concept
+  IRI returns 404, because there are no per-term pages; the IRIs are
+  identifiers. The "unconfirmed" markers are removed from `core/core.ttl`,
+  `vocab/`, `shapes/` and the READMEs. No term added or changed.
 - Approval recorded (#58): the SPEC-002 RDF names and shapes (PR #55, merged
   2026-12-18) and the SPEC-003 RDF names and shapes (PR #57, merged
   2026-12-22) are approved 0.1; the "proposed, pending owner approval" markers

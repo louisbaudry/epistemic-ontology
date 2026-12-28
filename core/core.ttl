@@ -10,7 +10,8 @@
 # so that the shapes in ../shapes/ can state the conformance rules. The names
 # are the spec's own (SPEC-001 4, 5.1, 5.3, 7, 10); the specification is the
 # authority. Before 1.0 a term may still change by a recorded decision. The namespace base is
-# unconfirmed: these IRIs resolve only once GitHub Pages is enabled.
+# confirmed: GitHub Pages serves this file at https://louisbaudry.github.io/epistemic-ontology/core/core.ttl. A term IRI
+# is an identifier and does not itself return a page.
 
 <https://louisbaudry.github.io/epistemic-ontology/core/> a rdfs:Resource ;
     dcterms:title "Core record elements"@en ;

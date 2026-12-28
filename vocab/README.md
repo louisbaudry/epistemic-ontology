@@ -72,11 +72,13 @@ checked.
 
 ## Open points for the owner
 
-1. **Namespace base.** The IRIs use
-   `https://louisbaudry.github.io/epistemic-ontology/vocab/`. They resolve
-   only if GitHub Pages is enabled for the repository, which is a repository
-   setting. Until then the base is `unconfirmed`. Changing it is a mechanical
-   edit of the `@prefix :` line in each file.
+1. **Namespace base.** *Decided 2026-12-28 (#59):* the base stays
+   `https://louisbaudry.github.io/epistemic-ontology/vocab/` and GitHub Pages
+   is enabled on `main`. Pages serves the files (for example
+   `vocab/assertion-kinds.ttl`, `core/core.ttl`), checked on 2026-12-28. A
+   concept IRI such as `vocab:assertion-kinds/finding` is an identifier and
+   returns no page (404): there are no per-term pages. Changing the base later
+   is a mechanical edit of the `@prefix :` line in each file.
 2. **Licence.** The files are published under CC BY 4.0 like the rest of the
    repository (`dcterms:license` in each scheme). The changelog says a separate
    licence for code or schema files is to be revisited when the first such
