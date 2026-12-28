@@ -50,8 +50,9 @@ pull request and on pushes to `main` (`.github/workflows/checks.yml`, pyshacl
   Turtle test file, and conforms to the shapes; a misspelled kind value is
   caught by the shapes.
 - **Not checked:** the context against the JSON-LD 1.1 specification's text, or
-  with a second processor (only rdflib was run); the IRIs, since the namespace
-  base is unconfirmed until GitHub Pages is enabled; the context loaded from a
+  with a second processor (only rdflib was run); that the IRIs resolve (the
+  namespace base is confirmed and Pages serves the `.ttl` files, but a term IRI
+  returns no page); the context loaded from a
   URL (it is referenced by a relative path).
 - **Out of scope:** terms of SPEC-004, which has no RDF terms.
 - Examples use invented, neutral subjects.

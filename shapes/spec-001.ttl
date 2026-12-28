@@ -10,7 +10,7 @@
 # The specification is the authority; each shape cites the rule it checks.
 # A shape checks one record at a time: "never changed" (rule 1) and "the three
 # required kinds supported" (rule 1) are properties of a system over time, not
-# of a record, and are not checked here. The namespace base is unconfirmed.
+# of a record, and are not checked here. The namespace base is confirmed (see shapes/README.md).
 
 # --- SPEC-001 11 rule 1, and 4: the assertion record -------------------------
 

@@ -4,8 +4,9 @@
 @prefix : <https://louisbaudry.github.io/epistemic-ontology/vocab/> .
 
 # Version 0.1, approved by the owner on 2026-10-15. Generated from the approved specifications; the
-# specification text is the authority. The namespace base is unconfirmed: these
-# IRIs resolve only once GitHub Pages is enabled for the repository.
+# specification text is the authority. The namespace base is confirmed: GitHub Pages serves this file at
+# https://louisbaudry.github.io/epistemic-ontology/vocab/<file name>. A concept IRI is an identifier and does not
+# itself return a page.
 
 :crosswalk-strengths a skos:ConceptScheme ;
     dcterms:title "Crosswalk strengths"@en ;
